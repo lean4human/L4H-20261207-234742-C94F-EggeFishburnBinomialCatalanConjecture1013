@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261207-234742-C94F-EggeFishburnBinomialCatalanConjecture1013",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Write a permutation of $[n]=\\{1,\\ldots,n\\}$ in one-line notation as $\\pi_1\\cdots\\pi_n$. It is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ with $\\pi_i=\\pi_j+1<\\pi_{i+1}$. A permutation avoids a classical pattern if it has no subsequence of the same length and relative order as the pattern. Let $F_n(B)$ denote the set of Fishburn permutations of $[n]$ avoiding every pattern in $B$.\n\nFor every integer $n\\ge1$, Egge conjectures that\n$$|F_n(2413,2431)|=|F_n(2431,3241)|=\\sum_{k=1}^{n}\\binom{n-1}{k-1} C_{n-k},$$\nwhere $C_m=\\frac{1}{m+1}\\binom{2m}{m}$ is the $m$th Catalan number.",
+          "title": "Egge’s Conjecture 10.13 on the binomial transform of Catalan numbers for Fishburn permutations",
+          "value": "The conjecture gives an exact common enumeration for two different pairs of forbidden patterns and relates both classes to the binomial transform of the Catalan numbers (OEIS A007317)."
+        },
+        "zh": {
+          "statement": "将 $[n]=\\{1,\\ldots,n\\}$ 的置换写成单行记号 $\\pi_1\\cdots\\pi_n$。若不存在下标 $1\\le i<i+1<j\\le n$ 使得 $\\pi_i=\\pi_j+1<\\pi_{i+1}$，则称其为 Fishburn 置换。若置换没有与给定经典模式等长且相对次序相同的子序列，则称它避免该模式。记 $F_n(B)$ 为 $[n]$ 的置换中满足 Fishburn 条件且避免 $B$ 中每个模式的集合。\n\nEgge 猜想对每个整数 $n\\ge1$，都有\n$$|F_n(2413,2431)|=|F_n(2431,3241)|=\\sum_{k=1}^{n}\\binom{n-1}{k-1} C_{n-k},$$\n其中 $C_m=\\frac{1}{m+1}\\binom{2m}{m}$ 是第 $m$ 个 Catalan 数。",
+          "title": "Egge 关于两类 Fishburn 置换计数与 Catalan 数二项变换的猜想 10.13",
+          "value": "该猜想对两组不同的禁用模式给出同一个精确计数公式，并将两类置换与 Catalan 数的二项变换（OEIS A007317）联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eric S. Egge"
+        ],
+        "locator": "Eric S. Egge, Pattern-Avoiding Fishburn Permutations and Ascent Sequences, arXiv:2208.01484v1 (2022), §10, Conjecture 10.13, p. 37. Definitions in §1, pp. 1 and 3.",
+        "path": "README.md",
+        "prior_credit": "Eric S. Egge proposed both cardinality equalities and reports verification through n = 14. Juan B. Gil and Michael D. Weiner prove the same formula for F_n(1342) in their 2019 journal paper (Theorem 3.3, as cited by Egge, numbered Theorem 3.1 in arXiv:1812.01682v2). Egge’s Lemma 10.15, citing Gao, Kitaev and Zhang, relates the count to the direct-sum indecomposable counts. TrureTuring at 5946c2135a8058501e3e5253290a7f766ae1443c, FishburnTenThirteen.result, proves both cardinality formulas for all n ≥ 1.",
+        "revision": "de5ce53edac545cdb275503d9daaa8424b8a967f",
+        "sha256": "1b113af3f812e492367bb5066ecde7e25a727b6ce8ba9e9ff039c202747eeb7b"
+      },
+      "state": "preparing",
+      "target_digest": "a1050067547c5bb47dbbf21d4bab2d7abbcfb6e98851b8575bfc1420cc23ba35"
+    }
+  }
 }
