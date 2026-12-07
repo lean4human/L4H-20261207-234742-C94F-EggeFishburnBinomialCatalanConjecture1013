@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n=1 the domain consists of [1]. Zero length is outside the conjecture.",
+      "clause": "permutation-domain",
+      "conclusion": "Each eligible list is precisely one one-line permutation and occurs once as a set member.",
+      "definitions": "List.range' 1 n is [1,2,...,n] with n entries. List.Perm requires equality of multiplicities, so the list contains every number in [n] exactly once and has length n.",
+      "dependencies": "Mathlib List.Range and List.Perm. The finite ambient list is (List.range' 1 n).permutations.",
+      "hypotheses": "The outer target requires 1 ≤ n. No extra order restriction is imposed by List.Perm.",
+      "nonvacuity": "The identity list List.range' 1 n belongs to the permutation domain at every n. The domain is finite because each list is in its finite list of permutations.",
+      "quantifiers": "For each natural length n, the set comprehension ranges over all lists of natural numbers.",
+      "scope_and_credit": "Egge, arXiv:2208.01484v1, §1 p. 3 defines F_n as permutations of length n. The one-line domain in the frozen manuscript supplies the usual meaning of permutations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No triples exist for n=1 or n=2. At n=3 a 231 occurrence with adjacent first two and consecutive lower values is forbidden.",
+      "clause": "fishburn-condition",
+      "conclusion": "The negation rules out exactly the Fishburn bivincular pattern (231,{1},{1}).",
+      "definitions": "The two conjuncts are the consecutive-value relation π_i=π_j+1 and the ascent π_(i+1)>π_i after substitution of the equality. The first two selected positions are adjacent.",
+      "dependencies": "List.getD and natural arithmetic. All indices of the actual compared elements are valid.",
+      "hypotheses": "The permutation condition fixes the length at n. The guards bound i, i+1 and j, so getD's fallback zero is unreachable in all tested triples.",
+      "nonvacuity": "The increasing identity permutation has no later smaller value, hence is Fishburn at every n.",
+      "quantifiers": "∀ i j : ℕ are zero-based indices. The guards i+1<j and j<word.length encode all and exactly the relevant triples.",
+      "scope_and_credit": "Original §1 p. 1: “A Fishburn permutation is a permutation π, written in one-line notation, with no subsequence π_j, π_{j+1}, π_k for which j+1<k, π_j=π_k+1, and π_{j+1}>π_j.” Eq. follows by shifting j,k down by 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n<4 no length-four sublist exists, and all three pattern avoidances are automatic. At n=4 the selected sublist must be the full permutation.",
+      "clause": "classical-occurrence",
+      "conclusion": "occurs is equivalent to having a classical pattern occurrence for each of 2413, 2431 and 3241. Negation defines avoidance.",
+      "definitions": "All three patterns are length-four permutations of [4], so foldr max 0 is exactly 4. The increase condition yields four distinct ranked values. List.Sublist selects four positions in increasing order with gaps allowed. Conversely an order-isomorphic subsequence determines its four increasing ranked values and they can be extended to a function ℕ→ℕ.",
+      "dependencies": "List.map, List.Sublist, List.foldr and strict natural order. The equivalence is needed only on the three specified full-rank permutation patterns.",
+      "hypotheses": "No constraint on values outside ranks 1 through 4 affects any of the three pattern maps. Membership is redundant because every rank occurs in the selected sublist.",
+      "nonvacuity": "The identity permutation has only increasing subsequences and hence avoids 2413, 2431 and 3241. For each pattern its own list realizes an occurrence using values r=r.",
+      "quantifiers": "There exists a function values on ranks, with adjacent increases for 1≤r<4 and membership for 1≤r≤4 for each of the three actual patterns.",
+      "scope_and_credit": "Original §1 p. 3: “In general, we say a sequence α of nonnegative integers contains a sequence β whenever α has a subsequence with the same length and relative order as β. We say α avoids β whenever α does not contain β.”",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For positive n<4 the two classes agree with the whole Fishburn class. At n=4, both pattern restrictions are applied independently.",
+      "clause": "avoidance-classes",
+      "conclusion": "The results are exactly F_n(2413,2431) and F_n(2431,3241), with no multiplicity because they are sets of lists.",
+      "definitions": "This set intersects the permutation domain, the Fishburn restriction, and the avoidances for every listed pattern.",
+      "dependencies": "List.Perm, List.Sublist, Set.ncard and the finite list of permutations.",
+      "hypotheses": "The patterns are fixed to [2413,2431] and [2431,3241] by the two target occurrences of avoiders.",
+      "nonvacuity": "Both sets contain the identity and are subsets of the finite set of all permutations of List.range' 1 n. Thus ncard is ordinary finite cardinality.",
+      "quantifiers": "For each word, all three predicates hold, including ∀ pattern ∈ patterns.",
+      "scope_and_credit": "Original §1 p. 3: “we write F_n(σ_1,...,σ_k) to denote the set of Fishburn permutations of length n which avoid each of σ_1,...,σ_k.”",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 both sets are {[1]} and the sum is choose(0,0) C_0=1. n=0 is excluded by the original n≥1.",
+      "clause": "positive-length-and-complete-equalities",
+      "conclusion": "Both counts agree with one another and with the binomial-Catalan formula. The assertion fixed is the conjecture itself.",
+      "definitions": "a and b are cardinalities of the two exact avoidance sets. The conjunction of a=b and b=the sum is the chained equality, giving both a=sum and b=sum by transitivity.",
+      "dependencies": "The local definitions of avoiders and binomialCatalan plus Mathlib natural set cardinality. No upstream proof is needed to state this target.",
+      "hypotheses": "Only positive length is imposed. The finite verification at n≤14 in the original paper does not enter as a hypothesis or bound.",
+      "nonvacuity": "Positive natural lengths exist and both sets contain the increasing list at each such length. Finiteness justifies ncard. The conjunction retains both count equalities.",
+      "quantifiers": "∀ n : ℕ with 1 ≤ n. Exactly all positive integral lengths, including arbitrarily large n.",
+      "scope_and_credit": "Egge §10 p. 37 Conjecture 10.13: “For all n ≥ 1,” |F_n(2413,2431)|=|F_n(2431,3241)|=Σ_{k=1}^n binom(n−1,k−1) C_{n−k}. The following sentence says “We have verified Conjecture 10.13 for n ≤ 14.” This fixed paper presents the problem as a conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=1 contributes C_{n−1}, k=n contributes C_0=1. At n=1 these are one and the same summand counted once.",
+      "clause": "binomial-catalan-sum",
+      "conclusion": "All summands including both endpoints are represented. The resulting natural number equals the source's binomial transform.",
+      "definitions": "Finset.Icc 1 n is the inclusive natural interval. Nat.choose (n−1) (k−1) is the binomial coefficient, and Mathlib catalan (n−k) is the Catalan factor.",
+      "dependencies": "Mathlib Nat.choose, Finset.Icc, catalan; see catalan_eq_centralBinom_div and catalan_zero.",
+      "hypotheses": "The outer n≥1 and interval bounds guarantee n−1, k−1 and n−k are nonnegative, so natural subtraction is exact.",
+      "nonvacuity": "The interval is nonempty for every allowed n. Its last term is 1.",
+      "quantifiers": "The finite sum ranges over every integer k with 1≤k≤n.",
+      "scope_and_credit": "Original §10 p. 37 Conjecture 10.13 contains exactly this sum. The preceding paragraph attributes the same formula for F_n(1342) to Gil and Weiner, a different class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the two smallest admissible Catalan indices, C_0=1 and C_1=1; the sum includes C_0 at k=n.",
+      "clause": "catalan-definition",
+      "conclusion": "The Catalan factor equals the paper's C_m with its stated zero-based indexing.",
+      "definitions": "Mathlib catalan_eq_centralBinom_div gives catalan m = m.centralBinom/(m+1), with centralBinom definitionally choose(2*m,m). succ_mul_catalan_eq_centralBinom confirms exact divisibility.",
+      "dependencies": "Mathlib.Combinatorics.Enumerative.Catalan.Basic, catalan_eq_centralBinom_div, succ_mul_catalan_eq_centralBinom, catalan_zero.",
+      "hypotheses": "n−k is nonnegative by interval membership and m+1 is positive.",
+      "nonvacuity": "Every m used is in [0,n−1], so the sequence is defined at all required values.",
+      "quantifiers": "For each index m=n−k≥0 the Catalan number is evaluated.",
+      "scope_and_credit": "Original §10 p. 37: “Here C_n = 1/(n+1) binom(2n,n) is the nth Catalan number.” Renaming the index to m in the frozen manuscript is exact.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "db2425a4851597d15cfad60e19ece162276176046882840de92c3331f879d2cd",
+  "repository": "lean4human/L4H-20261207-234742-C94F-EggeFishburnBinomialCatalanConjecture1013",
+  "reviewer_operation": "site-review-Bkbvu4HAvK5TWklIqafVoYhVmvDT1gj4gD8ndBFPPSM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I independently opened the fixed arXiv:2208.01484v1 HTML and PDF, §1 pp. 1,3 and §10 p. 37 (Conjecture 10.13), pp. 38–39 (Lemma 10.15 and equivalence with 10.16). The exact paper asks for both cardinality equalities for all n≥1 with the displayed Catalan binomial sum. The frozen manuscript contains all definitions, the same positive-length range and both equalities. The audited fragments map these to the entire target without extra assumptions, an omitted case, or an alternate conjecture. No upper length bound appears in Lean. The distinct Gil–Weiner theorem applies to F_n(1342). I read all 44 public rows in 3 pages (status=all) and all 66 administrator records in 4 pages and retrieved all 66 admin details. Only this object represents 10.13. The other same-paper records are 10.4, 10.5, 10.7, 10.9, 10.10, 10.11, 10.12, with distinct pattern classes/formulas. No 10.16 object was present. I compared the GitHub contents API bytes of README.md and Target.lean at de5ce53edac545cdb275503d9daaa8424b8a967f with the production review context. Target SHA-256 matches a1050067547c5bb47dbbf21d4bab2d7abbcfb6e98851b8575bfc1420cc23ba35.",
+  "source_digest": "1b113af3f812e492367bb5066ecde7e25a727b6ce8ba9e9ff039c202747eeb7b",
+  "target_id": "proposition"
+}
