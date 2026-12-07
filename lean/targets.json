@@ -24,6 +24,30 @@
           "value": "该猜想对两组不同的禁用模式给出同一个精确计数公式，并将两类置换与 Catalan 数的二项变换（OEIS A007317）联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "n=1 gives the single permutation [1] and the sole term choose(0,0) C_0=1. n=2 has no Fishburn triples; n<4 makes all length-four pattern restrictions vacuous. n=0 is excluded. No out-of-range getD access or truncated subtraction enters any summand.",
+        "correspondence": {
+          "conclusion": "The proposition a=b ∧ b=binomialCatalan n represents the entire chained equality. No term, class, or direction is omitted.",
+          "correspondence": "Each clause's original-paper quotation, exact frozen manuscript substring and exact Lean fragment were independently compared. The proofs of finite cardinality and Catalan closed form follow from Mathlib; the rank substitution equivalence follows from the three patterns each using ranks 1–4 once.",
+          "definitions": "The paper's §1 pp. 1,3 Fishburn and classical avoidance definitions are preserved by zero-based list indexing, rank substitution and subsequence, conjunction for all forbidden patterns, list permutation domain and ordinary finite set cardinality. Mathlib catalan has the stated closed form.",
+          "hypotheses": "The only length restriction is n≥1. The index guards preserve adjacency and valid positions. Both patterns in each class are forbidden. No finite computation limit or indecomposability is imposed.",
+          "reviewer": "site-review-Bkbvu4HAvK5TWklIqafVoYhVmvDT1gj4gD8ndBFPPSM",
+          "scope": "This records the complete Conjecture 10.13 from the fixed v1 paper as an open-question registration with its original-conjecture role. Egge's reported finite check through 14 is background. §10 p. 39 explicitly equates it with Conjecture 10.16 via Lemma 10.15, a separate source formulation for deduplication. The later TrureTuring proof reference is credited separately.",
+          "source_statement": "Egge arXiv:2208.01484v1, §10 Conjecture 10.13 p. 37: “For all n ≥ 1,” |F_n(2413,2431)|=|F_n(2431,3241)|=Σ_{k=1}^n binom(n−1,k−1)C_{n−k}. The Catalan definition directly follows. Fixed manuscript and target were retrieved via GitHub contents API at the exact production sourceRevision."
+        },
+        "dependencies": "The target directly imports Mathlib.Combinatorics.Enumerative.Catalan.Basic, Mathlib.Data.List.GetD, Mathlib.Data.List.Range and Mathlib.Data.Set.Card. The permutation finiteness and formula for catalan are standard Mathlib facts. The fixed target is mathematically meaningful independently of any TrureTuring proof.",
+        "domains": "All n in ℕ with 1≤n. Words are permutations of [n]; positions are 0-based, ranks and values are 1-based on the actual permutation patterns, and finite interval k∈[1,n].",
+        "evidence": {
+          "audit_sha256": "93d0e406ca6ea893eede636fc5883f12260c4864d33e616444bac21878b889b1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "db2425a4851597d15cfad60e19ece162276176046882840de92c3331f879d2cd"
+        },
+        "nonvacuity": "Both classes contain the increasing permutation for every positive length and are finite subsets of (List.range' 1 n).permutations. The sum includes the term k=n with choose(n−1,n−1)C_0=1.",
+        "preparer": "site-publication-de5ce53edac545cdb275503d9daaa8424b8a967f",
+        "reviewer": "site-review-Bkbvu4HAvK5TWklIqafVoYhVmvDT1gj4gD8ndBFPPSM",
+        "source_sha256": "1b113af3f812e492367bb5066ecde7e25a727b6ce8ba9e9ff039c202747eeb7b",
+        "target_digest": "a1050067547c5bb47dbbf21d4bab2d7abbcfb6e98851b8575bfc1420cc23ba35"
+      },
       "source": {
         "authors": [
           "Eric S. Egge"
@@ -34,7 +58,7 @@
         "revision": "de5ce53edac545cdb275503d9daaa8424b8a967f",
         "sha256": "1b113af3f812e492367bb5066ecde7e25a727b6ce8ba9e9ff039c202747eeb7b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a1050067547c5bb47dbbf21d4bab2d7abbcfb6e98851b8575bfc1420cc23ba35"
     }
   }
